@@ -10,6 +10,7 @@ compares your math against it.
 | 3 | `armlab/jacobian.py` | numeric + geometric Jacobian | `pytest tests/test_3_jacobian.py` |
 | 4 | `armlab/ik.py` | inverse kinematics (DLS + restarts) | `pytest tests/test_4_ik.py` |
 | 5 | `armlab/hardware.py` | raw servo I/O, your own teleop | real arm, with care |
+| 6 | `armlab/trajectory.py` | smooth trajectories (minimum jerk), then `follow_trajectory` / `smooth_move_to` in `hardware.py` | `pytest tests/test_6_trajectory.py` |
 
 Each file's top comment explains the idea and hints. Don't skip to the next
 stage until the current tests are green.

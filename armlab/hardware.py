@@ -478,3 +478,46 @@ def move_to (port_name, target, steps=100, seconds=3.0):
 
     return goal
 
+
+# ---------- STAGE 6: playing smooth trajectories on the arm ----------
+#
+# These use armlab/trajectory.py, which plans the motion. Write that first;
+# its tests don't need the arm.
+
+def follow_trajectory (port_name, q, rate=60):
+    """Play a planned joint trajectory on the arm, one point per 1/rate seconds.
+
+    q has shape (N, 5): the 5 arm joints at each time step. The gripper keeps
+    the value it had when this started.
+
+    Must, before sending anything:
+      - read the arm once and keep the gripper's current ticks
+      - convert every row of q to 6 ticks, and check every command with
+        check_ticks, so a bad plan is refused before the arm moves
+
+    Then, on one open Bus, send each command on a fixed schedule: sleep only
+    for what's left of each 1/rate slot, as mirror does, so the timing stays
+    even. If a write fails partway, stop; the arm holds its last position.
+
+    Returns the list of tick commands that were sent.
+    """
+    raise NotImplementedError
+
+
+def smooth_move_to (port_name, target, rate=60):
+    """Move the tool to target (x, y, z in metres) along a smooth straight line.
+
+    The smooth version of move_to. Must, in order, before anything moves:
+      1. read the arm, and pull the start reading inside the range (check_start)
+      2. refuse targets that are too far or outside the safe zone, using the
+         same checks as plan_move
+      3. pick a duration (trajectory.duration_for), sample a straight tool
+         path (trajectory.cartesian_path) and solve IK along it
+         (trajectory.ik_along_path)
+      4. refuse the plan if check_trajectory or in_safe_zone fails anywhere
+    Then call follow_trajectory.
+
+    Returns the final joint angles.
+    """
+    raise NotImplementedError
+
