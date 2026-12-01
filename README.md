@@ -33,3 +33,21 @@ Given, not exercises: `armlab/viz.py` (`render(q)`, `truth(q)`, `random_q()`).
 - Then back to LeRobot: record demos, train ACT - now you know what's underneath.
 
 Reading: *Modern Robotics* (Lynch & Park), ch. 3-6. Free PDF + videos.
+
+## Voice control: `voice_arm.py`
+Say "put the gloves on the right side" and the follower does it. One file:
+mic -> Whisper -> text; text + webcam + wrist camera -> Qwen2.5-VL (local, Ollama)
+-> pick/place pixels -> table (x, y) via a homography -> top-down IK on your `fk` -> servos.
+
+    ollama pull qwen2.5vl:7b                 # once
+    pip install sounddevice mlx-whisper      # once
+    python voice_arm.py calibrate            # when the laptop or robot moves
+    python voice_arm.py                      # Enter, speak, Enter (or type a command)
+
+    python voice_arm.py serve                # phone remote: open the link it prints
+
+Run it from macOS Terminal: apps started by Claude can't get camera/mic permission.
+The model answers with steps: joint poses (so "wave", "nod", "dance" work), gripper
+open/close, pick, place ("left", "right", "front", "middle" or a spot it can see), home.
+From outside your Wi-Fi, use the Tailscale link (phone needs the Tailscale app).
+`last_view.jpg` shows what the model picked (green = pick, blue = place).
