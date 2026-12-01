@@ -10,3 +10,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# voice_arm.py debug output
+last_view.jpg
+.remote_key
