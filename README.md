@@ -1,7 +1,17 @@
-# SO-101 from scratch
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
+  <img alt="SO-101 from scratch: robotics for the SO-101 arm, checked against MuJoCo." src=".github/readme/hero-light.svg">
+</picture>
 
 You write the robotics. MuJoCo's SO-101 model is the answer key: every test
 compares your math against it.
+
+## Stages
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/stages-dark.svg">
+  <img alt="The six stages: transforms, forward kinematics, the Jacobian, inverse kinematics, hardware and trajectories." src=".github/readme/stages-light.svg">
+</picture>
 
 | Stage | File | You build | Test |
 |---|---|---|---|
@@ -35,6 +45,12 @@ Given, not exercises: `armlab/viz.py` (`render(q)`, `truth(q)`, `random_q()`).
 Reading: *Modern Robotics* (Lynch & Park), ch. 3-6. Free PDF + videos.
 
 ## Voice control: `voice_arm.py`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/voice-dark.svg">
+  <img alt="voice_arm.py: speech becomes text with Whisper, a local vision model picks pick and place pixels from the cameras, a homography maps them to the table, inverse kinematics solves the pose and the servos move." src=".github/readme/voice-light.svg">
+</picture>
+
 Say "put the gloves on the right side" and the follower does it. One file:
 mic -> Whisper -> text; text + webcam + wrist camera -> Qwen2.5-VL (local, Ollama)
 -> pick/place pixels -> table (x, y) via a homography -> top-down IK on your `fk` -> servos.
